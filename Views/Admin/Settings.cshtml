@@ -1,0 +1,66 @@
+@model StXavier.Models.Entities.SiteSetting
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Site Settings";
+}
+
+<h2 class="fw-bold mb-4">School Site Settings</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<form asp-action="Settings" method="post" enctype="multipart/form-data" class="card p-4 shadow-sm border-0" style="max-width: 650px;">
+    <div class="mb-3">
+        <label class="form-label">School Name</label>
+        <input asp-for="SchoolName" class="form-control" required />
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Session Year</label>
+            <input asp-for="SessionYear" class="form-control" />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Phone</label>
+            <input asp-for="Phone" class="form-control" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Address</label>
+        <textarea asp-for="Address" class="form-control" rows="2"></textarea>
+    </div>
+
+    <!-- Current Logo + Live Preview -->
+    <div class="mb-4">
+        <label class="form-label d-block">School Logo</label>
+        <img id="logoPreview"
+             src="@(string.IsNullOrEmpty(Model?.LogoPath) ? "/uploads/logo/logo.png" : Model.LogoPath)"
+             alt="School Logo"
+             class="border rounded p-2 bg-light mb-2 @(string.IsNullOrEmpty(Model?.LogoPath) ? "d-none" : "")"
+             style="width: 90px; height: 90px; object-fit: contain;" />
+        <input type="file" name="logoFile" id="logoInput" class="form-control" accept="image/*" />
+    </div>
+
+    <button type="submit" class="btn btn-success px-4">Save Settings</button>
+</form>
+
+@section Scripts {
+    <script>
+        document.getElementById("logoInput")?.addEventListener("change", function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const preview = document.getElementById("logoPreview");
+                preview.src = URL.createObjectURL(file);
+                preview.classList.remove("d-none");
+            }
+        });
+    </script>
+}

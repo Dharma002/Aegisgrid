@@ -1,0 +1,75 @@
+/* === Admin Panel Global Styles === */
+body.admin-body {
+  background-color: #f4f6f9;
+  font-size: 0.95rem;
+}
+
+/* Sidebar */
+.admin-sidebar {
+  min-height: 100vh;
+  background-color: #163325;
+  color: #ffffff;
+}
+
+.admin-sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.82);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 4px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+  background-color: #1f4734;
+  color: #f3c877;
+  transform: translateX(4px);
+}
+
+/* Dashboard Stat Cards */
+.admin-stat-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 14px;
+  border-left: 4px solid #163325;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(22, 51, 37, 0.1);
+}
+
+/* Tables & Forms */
+.admin-table-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.admin-table-card .table thead th {
+  background-color: #163325;
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+}
+
+.admin-form-card {
+  background: #ffffff;
+  border-radius: 14px;
+  border: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  padding: 28px;
+}
+
+.admin-img-preview {
+  height: 75px;
+  width: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}

@@ -1,0 +1,83 @@
+@model StXavier.Models.Entities.AboutPage
+@{
+    ViewData["Title"] = "Manage About Page";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold mb-0">Manage About Page</h3>
+    <a asp-controller="About" asp-action="Index" target="_blank" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-box-arrow-up-right"></i> View Public Page
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<form asp-action="Index" method="post" enctype="multipart/form-data" class="card shadow-sm border-0 p-4">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="Title" class="form-label fw-semibold">Page Title</label>
+            <input asp-for="Title" class="form-control" required />
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Subtitle" class="form-label fw-semibold">Subtitle</label>
+            <input asp-for="Subtitle" class="form-control" />
+        </div>
+
+        <div class="col-12">
+            <label asp-for="Description" class="form-label fw-semibold">About School / History</label>
+            <textarea asp-for="Description" rows="4" class="form-control" required></textarea>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="Vision" class="form-label fw-semibold">Our Vision</label>
+            <textarea asp-for="Vision" rows="3" class="form-control"></textarea>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Mission" class="form-label fw-semibold">Our Mission</label>
+            <textarea asp-for="Mission" rows="3" class="form-control"></textarea>
+        </div>
+
+        <hr class="my-3" />
+
+        <div class="col-md-6">
+            <label asp-for="PrincipalName" class="form-label fw-semibold">Principal's Name</label>
+            <input asp-for="PrincipalName" class="form-control" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Principal's Photo</label>
+            <input type="file" name="principalImage" accept="image/*" class="form-control" />
+            @if (!string.IsNullOrEmpty(Model.PrincipalImagePath))
+            {
+                <img src="@Model.PrincipalImagePath" class="mt-2 rounded" style="height: 80px; object-fit: cover;" />
+            }
+        </div>
+
+        <div class="col-12">
+            <label asp-for="PrincipalMessage" class="form-label fw-semibold">Principal's Message</label>
+            <textarea asp-for="PrincipalMessage" rows="3" class="form-control"></textarea>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Campus / About Banner Photo</label>
+            <input type="file" name="campusImage" accept="image/*" class="form-control" />
+            @if (!string.IsNullOrEmpty(Model.CampusImagePath))
+            {
+                <img src="@Model.CampusImagePath" class="mt-2 rounded" style="height: 80px; object-fit: cover;" />
+            }
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary px-4">Save Changes</button>
+    </div>
+</form>

@@ -1,0 +1,30 @@
+@model StXavier.Models.Entities.ContactInquiry
+@{
+    ViewData["Title"] = "Contact Us";
+    var settings = ViewBag.Settings as StXavier.Models.Entities.SiteSetting;
+}
+<div class="container py-5">
+    <div class="row g-5">
+        <div class="col-md-5" data-aos="fade-right">
+            <h2 class="fw-bold text-success mb-3">Get in Touch</h2>
+            <p class="mb-2"><strong>Address:</strong> @settings?.Address</p>
+            <p class="mb-2"><strong>Phone:</strong> @settings?.Phone</p>
+            <p class="mb-2"><strong>Email:</strong> @settings?.Email</p>
+        </div>
+        <div class="col-md-7" data-aos="fade-left">
+            <div class="card shadow border-0 rounded-4 p-4">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">@TempData["Success"]</div>
+                }
+                <form method="post">
+                    <div class="mb-3"><label class="form-label">Your Name</label><input asp-for="Name" class="form-control" required /></div>
+                    <div class="mb-3"><label class="form-label">Email</label><input asp-for="Email" type="email" class="form-control" required /></div>
+                    <div class="mb-3"><label class="form-label">Phone</label><input asp-for="Phone" class="form-control" /></div>
+                    <div class="mb-3"><label class="form-label">Message</label><textarea asp-for="Message" class="form-control" rows="4" required></textarea></div>
+                    <button type="submit" class="btn btn-dark-green text-white rounded-pill px-4">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

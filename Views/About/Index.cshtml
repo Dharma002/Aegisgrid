@@ -1,0 +1,115 @@
+@model StXavier.Models.Entities.AboutPage
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<!-- Page Banner -->
+<section class="py-5 text-white text-center" style="background: linear-gradient(135deg, #163325, #1f4734);">
+    <div class="container py-4" data-aos="fade-up">
+        <span class="text-uppercase fw-semibold small" style="color: #f3c877; letter-spacing: 2px;">WHO WE ARE</span>
+        <h1 class="display-5 fw-bold mt-2">@(string.IsNullOrWhiteSpace(Model?.Title) ? "About St. Xavier's School" : Model.Title)</h1>
+        <p class="lead opacity-75 mx-auto" style="max-width: 650px;">
+            @(string.IsNullOrWhiteSpace(Model?.Subtitle)
+                ? "Committed to academic excellence, character building, and holistic development for every student."
+                : Model.Subtitle)
+        </p>
+    </div>
+</section>
+
+<!-- Main About Content -->
+<section class="py-5 bg-white">
+    <div class="container py-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="discover-img-wrap">
+                    <!-- Our Story wali image -->
+<img src="@(string.IsNullOrWhiteSpace(Model?.CampusImagePath) ? "/uploads/slides/slide1.jpg" : Model.CampusImagePath)"
+     alt="School Campus"
+     class="img-fluid discover-img"
+     style="height: 400px; width: 100%; object-fit: contain; background-color: #ffffff;" />
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="discover-eyebrow mb-2">
+                    <span>OUR STORY</span>
+                    <span class="eyebrow-line"></span>
+                </div>
+                <h2 class="discover-heading mb-3">A Place to Learn & Grow</h2>
+                <p class="text-muted mb-4" style="line-height: 1.8; white-space: pre-line;">
+                    @(string.IsNullOrWhiteSpace(Model?.Description)
+                        ? "St. Xavier's English Medium School follows the CBSE curriculum and focuses on nurturing curious minds in a safe, supportive, and disciplined campus environment."
+                        : Model.Description)
+                </p>
+                <a asp-controller="Admission" asp-action="Apply" class="btn rounded-pill px-4 py-2 fw-semibold"
+                   style="background-color: #163325; color: #f3c877;">
+                    Apply for Admission &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Vision & Mission Cards -->
+<section class="py-5" style="background-color: #faf8f5;">
+    <div class="container py-3">
+        <div class="row g-4">
+            <div class="col-md-6" data-aos="fade-up">
+                <div class="leader-card h-100 text-start">
+                    <div class="discover-icon-box mb-3"><i class="bi bi-eye-fill"></i></div>
+                    <h4 class="fw-bold mb-2" style="color: #163325;">Our Vision</h4>
+                    <p class="text-muted mb-0" style="line-height: 1.75; white-space: pre-line;">
+                        @(string.IsNullOrWhiteSpace(Model?.Vision)
+                            ? "To create confident, compassionate, and responsible citizens who lead with integrity, creativity, and respect for the community."
+                            : Model.Vision)
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="150">
+                <div class="leader-card h-100 text-start">
+                    <div class="discover-icon-box mb-3"><i class="bi bi-bullseye"></i></div>
+                    <h4 class="fw-bold mb-2" style="color: #163325;">Our Mission</h4>
+                    <p class="text-muted mb-0" style="line-height: 1.75; white-space: pre-line;">
+                        @(string.IsNullOrWhiteSpace(Model?.Mission)
+                            ? "To provide quality education blending strong academics with sports, arts, and practical learning so every child discovers their true potential."
+                            : Model.Mission)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Principal's Message (Shows when filled in Admin Panel) -->
+@if (!string.IsNullOrWhiteSpace(Model?.PrincipalName) || !string.IsNullOrWhiteSpace(Model?.PrincipalMessage))
+{
+    <section class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="row align-items-center g-5">
+                @if (!string.IsNullOrWhiteSpace(Model?.PrincipalImagePath))
+                {
+                    <div class="col-lg-4 text-center" data-aos="fade-right">
+                        <img src="@Model.PrincipalImagePath"
+     alt="@Model.PrincipalName"
+     class="img-fluid rounded-4 shadow-sm"
+     style="max-height: 380px; width: 100%; object-fit: contain; background-color: #f8f9fa;" />
+                    </div>
+                }
+                <div class="@(string.IsNullOrWhiteSpace(Model?.PrincipalImagePath) ? "col-12" : "col-lg-8")" data-aos="fade-left">
+                    <div class="discover-eyebrow mb-2">
+                        <span>LEADERSHIP</span>
+                        <span class="eyebrow-line"></span>
+                    </div>
+                    <h2 class="discover-heading mb-3">Principal's Message</h2>
+                    <p class="text-muted mb-3" style="line-height: 1.8; white-space: pre-line;">
+                        @Model?.PrincipalMessage
+                    </p>
+                    @if (!string.IsNullOrWhiteSpace(Model?.PrincipalName))
+                    {
+                        <h6 class="fw-bold mb-0" style="color: #163325;">— @Model.PrincipalName</h6>
+                        <small class="text-muted">Principal</small>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+}

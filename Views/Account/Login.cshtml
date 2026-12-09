@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Admin Login";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/Login.css" asp-append-version="true" />
+}
+<div class="container py-5" style="max-width: 420px;">
+    <div class="card shadow border-0 rounded-4 p-4">
+        <h3 class="text-center fw-bold mb-3 text-success">Admin Login</h3>
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger py-2">@ViewBag.Error</div>
+        }
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" value="admin@stxaviers.com" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="Admin@123" required />
+            </div>
+            <button type="submit" class="btn btn-dark-green text-white w-100 rounded-pill py-2">Login</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,9 @@
+/* School Life Page Specific Styles */
+.school-life-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.school-life-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(22, 51, 37, 0.12) !important;
+}

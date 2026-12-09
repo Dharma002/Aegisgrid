@@ -1,0 +1,47 @@
+@model IEnumerable<StXavier.Models.Entities.AdmissionApplication>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Admission Applications";
+}
+<h2 class="fw-bold mb-4">Admission Applications</h2>
+<table class="table table-bordered bg-white shadow-sm align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Student</th>
+            <th>Class</th>
+            <th>Parent & Phone</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong>@item.StudentName</strong><br /><small class="text-muted">@item.AppliedAt.ToLocalTime().ToString("dd MMM yyyy")</small></td>
+                <td>@item.ClassApplied</td>
+                <td>@item.ParentName<br /><small>@item.Phone</small></td>
+                <td>
+                    <span class="badge @(item.Status == "Approved" ? "bg-success" : item.Status == "Rejected" ? "bg-danger" : "bg-warning text-dark")">
+                        @item.Status
+                    </span>
+                </td>
+                <td class="d-flex gap-1">
+                    <form asp-action="UpdateStatus" method="post">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <input type="hidden" name="status" value="Approved" />
+                        <button class="btn btn-sm btn-success">Approve</button>
+                    </form>
+                    <form asp-action="UpdateStatus" method="post">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <input type="hidden" name="status" value="Rejected" />
+                        <button class="btn btn-sm btn-warning">Reject</button>
+                    </form>
+                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Delete?');">
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

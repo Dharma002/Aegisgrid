@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Admissions";
+    var settings = ViewBag.Settings as StXavier.Models.Entities.SiteSetting;
+}
+<div class="container py-5" data-aos="fade-up">
+    <div class="text-center mb-5">
+        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-2">Session @(settings?.SessionYear ?? "2027-28")</span>
+        <h1 class="fw-bold text-success">Admissions Open</h1>
+        <p class="text-muted">Pre-Primary (Vatika, LKG, UKG) to Higher Classes</p>
+        <a asp-action="Apply" class="btn btn-dark-green text-white rounded-pill px-4 py-2 mt-2">Apply Online Now</a>
+    </div>
+</div>

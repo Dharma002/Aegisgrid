@@ -1,0 +1,71 @@
+.btn-dark-green { background-color: #1b3a2d; transition: all 0.3s ease; }
+.btn-dark-green:hover { background-color: #12281f; transform: translateY(-2px); }
+
+.btn-gold { background-color: #f3c877; color: #1b3a2d; transition: all 0.3s ease; }
+.btn-gold:hover { background-color: #e6b55a; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(243,200,119,0.4); }
+
+.hero-section {
+    min-height: 88vh;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 0.7s ease-in-out;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10, 22, 18, 0.85) 0%, rgba(10, 22, 18, 0.55) 55%, rgba(10, 22, 18, 0.35) 100%);
+    z-index: 1;
+}
+
+/* Text Transition Animation */
+.slide-animate { transition: opacity 0.4s ease, transform 0.4s ease; }
+.slide-animate.fade-out { opacity: 0; transform: translateY(15px); }
+
+/* 4 Cards Carousel */
+.hero-card {
+    position: relative;
+    min-width: 170px;
+    height: 240px;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.4s ease, border-color 0.3s ease, box-shadow 0.4s ease;
+    flex-shrink: 0;
+}
+
+.hero-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.hero-card:hover img { transform: scale(1.08); }
+
+.hero-card.active {
+    border-color: #f3c877;
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.hero-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 10%, transparent 70%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 14px;
+}
+
+.badge-num { color: #f3c877; font-size: 0.75rem; font-weight: 700; margin-bottom: 4px; }
+
+/* Bottom Controls */
+.btn-circle {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.5);
+    background: transparent;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+.btn-circle:hover { background: #f3c877; color: #1b3a2d; border-color: #f3c877; }
+
+.progress-track { height: 3px; background: rgba(255,255,255,0.3); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; width: 25%; background: #f3c877; transition: width 0.5s ease; }

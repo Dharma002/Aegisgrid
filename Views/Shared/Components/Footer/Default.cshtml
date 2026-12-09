@@ -1,0 +1,61 @@
+@model StXavier.Models.Entities.SiteSetting
+
+<footer class="site-footer text-white pt-5 pb-4">
+    <div class="container">
+        <!-- Top Centered Navigation -->
+        <div class="footer-top-nav d-flex flex-wrap justify-content-center gap-4 pb-4 mb-5">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Home" asp-action="About">About</a>
+            <a asp-controller="Admission" asp-action="Index">Admission</a>
+            <a asp-controller="Contact" asp-action="Index">Contact</a>
+            <a asp-controller="Gallery" asp-action="Index">Gallery</a>
+            <a asp-controller="SchoolLife" asp-action="Index">School Life</a>
+        </div>
+
+        <!-- 3 Columns -->
+        <div class="row g-4 pb-4">
+            <!-- Col 1: School Office -->
+            <div class="col-lg-5 footer-col-divider pe-lg-4">
+                <h6 class="footer-title mb-3">School office</h6>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <img src="@(Model?.LogoPath ?? "/uploads/logo/logo.png")" alt="Logo" width="54" class="bg-white p-1 rounded" onerror="this.style.display='none'" />
+                    <h4 class="fw-semibold mb-0">@(Model?.SchoolName ?? "St. Xavier School")</h4>
+                </div>
+                <p class="footer-desc mb-3">
+                    ST. XAVIER'S ENGLISH MEDIUM SCHOOL<br />
+                    According to CBSE Curriculum<br />
+                    @(Model?.Address ?? "Tappu Bahadurganj, Kishanganj, Bihar - 855101")
+                </p>
+                <p class="fs-4 fw-bold mb-1">@(Model?.Phone ?? "9523998198")</p>
+                <p class="footer-desc mb-0">@(Model?.Email ?? "stxaviertapu@gmail.com")</p>
+            </div>
+
+            <!-- Col 2: Quick Links -->
+            <div class="col-lg-4 ps-lg-5">
+                <h6 class="footer-title mb-3">Quick Links</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a asp-controller="About" asp-action="About"><i class="bi bi-chevron-right"></i> About</a></li>
+                    <li><a asp-controller="Admission" asp-action="Index"><i class="bi bi-chevron-right"></i> Admission</a></li>
+                    <li><a asp-controller="Contact" asp-action="Index"><i class="bi bi-chevron-right"></i> Contact</a></li>
+                    <li><a asp-controller="Gallery" asp-action="Index"><i class="bi bi-chevron-right"></i> Gallery</a></li>
+                    <li><a asp-controller="SchoolLife" asp-action="Index"><i class="bi bi-chevron-right"></i> School Life</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Follow Us + CTA -->
+            <div class="col-lg-3">
+                <h6 class="footer-title mb-3">Follow us</h6>
+                <div class="d-flex gap-3 mb-4 footer-socials">
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                </div>
+                <a asp-controller="Admission" asp-action="Apply" class="btn btn-gold rounded-pill px-4 py-2 fw-semibold">
+                    Explore admissions &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>

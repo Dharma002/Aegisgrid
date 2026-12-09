@@ -1,0 +1,46 @@
+@model StXavier.Models.Entities.SiteSetting
+
+<nav class="navbar navbar-expand-lg navbar-dark stx-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+            <img src="@(Model?.LogoPath ?? "/uploads/logo/logo.png")" alt="Logo"
+                 class="bg-white rounded p-1"
+                 style="height: 44px; width: auto; object-fit: contain;"
+                 onerror="this.style.display='none'" />
+            <span>@(Model?.SchoolName ?? "St. Xavier's School")</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Admission" asp-action="Index">Admissions</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="SchoolLife" asp-action="Index">School Life</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Gallery" asp-action="Index">Gallery</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="About" asp-action="Index">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Contact" asp-action="Index">Contact</a>
+                </li>
+                <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                    <a class="btn stx-nav-cta" asp-controller="Admission" asp-action="Apply">
+                        Apply Now <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

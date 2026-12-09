@@ -1,0 +1,61 @@
+/* === Admission Page Styles === */
+.admission-banner {
+  background: linear-gradient(135deg, #163325, #1f4734);
+  color: #ffffff;
+}
+
+.admission-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border-top: 4px solid #163325;
+  box-shadow: 0 10px 30px rgba(22, 51, 37, 0.08);
+  padding: 32px;
+}
+
+.admission-section-title {
+  color: #163325;
+  font-weight: 700;
+  font-size: 1.15rem;
+  border-bottom: 2px solid #e8efe9;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+
+.admission-card .form-label {
+  font-weight: 600;
+  color: #2b3a32;
+  font-size: 0.9rem;
+}
+
+.admission-card .form-control,
+.admission-card .form-select {
+  border-radius: 10px;
+  border: 1px solid #d5ded8;
+  padding: 10px 14px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.admission-card .form-control:focus,
+.admission-card .form-select:focus {
+  border-color: #163325;
+  box-shadow: 0 0 0 0.2rem rgba(22, 51, 37, 0.15);
+}
+
+.admission-step-box {
+  background: #faf8f5;
+  border: 1px solid #e9e6df;
+  border-radius: 14px;
+  padding: 20px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.admission-step-box:hover {
+  transform: translateY(-4px);
+  border-color: #f3c877;
+}
+
+@media (max-width: 768px) {
+  .admission-card {
+    padding: 20px;
+  }
+}

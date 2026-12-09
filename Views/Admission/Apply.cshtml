@@ -1,0 +1,46 @@
+@model StXavier.Models.Entities.AdmissionApplication
+@{
+    ViewData["Title"] = "Apply for Admission";
+}
+<div class="container py-5" style="max-width: 650px;" data-aos="fade-up">
+    <div class="card shadow border-0 rounded-4 p-4">
+        <h2 class="fw-bold text-success mb-3 text-center">Online Admission Form</h2>
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Student Full Name</label>
+                <input asp-for="StudentName" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Class Applied For</label>
+                <select asp-for="ClassApplied" class="form-select" required>
+                    <option value="">-- Select Class --</option>
+                    <option>Vatika</option>
+                    <option>LKG</option>
+                    <option>UKG</option>
+                    <option>Class 1 - 5</option>
+                    <option>Class 6 - 8</option>
+                    <option>Class 9 - 10</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Parent / Guardian Name</label>
+                <input asp-for="ParentName" class="form-control" required />
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input asp-for="Phone" class="form-control" required />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email (Optional)</label>
+                    <input asp-for="Email" type="email" class="form-control" />
+                </div>
+            </div>
+            <button type="submit" class="btn btn-gold w-100 rounded-pill py-2 fw-bold">Submit Application</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+@model StXavier.Models.ViewModels.HeroSlideVM
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Add Hero Slide";
+}
+<h2 class="fw-bold mb-4">Add New Hero Slide</h2>
+<form method="post" enctype="multipart/form-data" class="card p-4 shadow-sm border-0" style="max-width: 600px;">
+    <div class="mb-3">
+        <label class="form-label">Order Number (1, 2, 3...)</label>
+        <input asp-for="OrderNo" type="number" class="form-control" value="1" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Slide Title</label>
+        <input asp-for="Title" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Subtitle</label>
+        <textarea asp-for="Subtitle" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Background Banner Image</label>
+        <input asp-for="BgImageFile" type="file" class="form-control" accept="image/*" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Card Image (Optional - agar blank chhodein to Banner hi use hoga)</label>
+        <input asp-for="CardImageFile" type="file" class="form-control" accept="image/*" />
+    </div>
+    <button type="submit" class="btn btn-success">Save Slide</button>
+</form>

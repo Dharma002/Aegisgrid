@@ -1,0 +1,573 @@
+/* === Hero Slider Section === */
+.hero-section {
+  min-height: 88vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.7s ease-in-out;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 22, 18, 0.65) 0%,
+    rgba(10, 22, 18, 0.25) 55%,
+    rgba(10, 22, 18, 0.05) 100%
+  );
+  z-index: 1;
+}
+
+.slide-animate {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.slide-animate.fade-out {
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+/* 4 Cards Carousel */
+.hero-card {
+  position: relative;
+  min-width: 170px;
+  height: 240px;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.4s ease, border-color 0.3s ease, box-shadow 0.4s ease;
+  flex-shrink: 0;
+}
+
+.hero-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.hero-card:hover img {
+  transform: scale(1.08);
+}
+
+.hero-card.active {
+  border-color: #f3c877;
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.hero-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 10%, transparent 70%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+}
+
+.badge-num {
+  color: #f3c877;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.btn-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.btn-circle:hover {
+  background: #f3c877;
+  color: #1b3a2d;
+  border-color: #f3c877;
+}
+
+.progress-track {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 25%;
+  background: #f3c877;
+  transition: width 0.5s ease;
+}
+
+/* === 4 Quick Links Interactive Bar === */
+.quick-links-bar {
+  background-color: #163325;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.quick-links-container {
+  display: flex;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.quick-link-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 15px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  position: relative;
+  border-bottom: 3px solid transparent;
+  overflow: hidden;
+  transition: flex 0.45s cubic-bezier(0.25, 0.8, 0.25, 1),
+              background-color 0.35s ease,
+              border-color 0.35s ease,
+              letter-spacing 0.35s ease;
+}
+
+.quick-link-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 28%;
+  height: 44%;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.22);
+  transition: opacity 0.3s ease;
+}
+
+.quick-link-item .ql-icon {
+  display: inline-flex;
+  align-items: center;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-size: 1.25rem;
+  color: #f3c877;
+  transform: translateX(-14px) scale(0.6) rotate(-12deg);
+  transition: all 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.quick-link-item:hover {
+  flex: 1.75;
+  background-color: #1f4734;
+  color: #f3c877;
+  border-bottom-color: #f3c877;
+  letter-spacing: 2px;
+}
+
+.quick-link-item:hover .ql-icon {
+  max-width: 34px;
+  opacity: 1;
+  margin-right: 10px;
+  transform: translateX(0) scale(1) rotate(0deg);
+}
+
+/* === Welcome Section === */
+.welcome-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: #163325;
+  position: relative;
+  display: inline-block;
+}
+
+.welcome-heading::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 3px;
+  background: linear-gradient(90deg, #163325, #f3c877);
+  margin: 12px auto 0;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.welcome-section:hover .welcome-heading::after {
+  width: 110px;
+}
+
+.welcome-text {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  line-height: 1.85;
+  color: #2b2b2b;
+}
+
+.welcome-signature {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #4a5a52;
+}
+
+/* === School Life: Room to Discover Section === */
+.discover-section {
+  background: linear-gradient(180deg, #faf8f5 0%, #f3f6f4 100%);
+  position: relative;
+}
+
+.discover-section:hover .discover-eyebrow .eyebrow-line {
+  width: 65px;
+}
+
+.discover-subtitle {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #4a5550;
+}
+
+.discover-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background-color: #ffffff;
+  border: 1px solid #e9e6df;
+  border-radius: 16px;
+  padding: 20px 22px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.38s ease,
+              border-color 0.35s ease;
+}
+
+.discover-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 0%;
+  background: linear-gradient(180deg, #163325, #f3c877);
+  transition: height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.discover-card:hover {
+  transform: translateX(10px) translateY(-2px);
+  border-color: rgba(22, 51, 37, 0.25);
+  box-shadow: 0 12px 28px rgba(22, 51, 37, 0.1);
+}
+
+.discover-card:hover::before {
+  height: 100%;
+}
+
+.discover-card:hover .discover-icon-box {
+  background-color: #163325;
+  color: #f3c877;
+  transform: scale(1.12) rotate(-6deg);
+  box-shadow: 0 6px 14px rgba(22, 51, 37, 0.25);
+}
+
+/* === Animated Stats Counter Banner === */
+.stats-section {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+.stats-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(16, 38, 28, 0.92), rgba(22, 51, 37, 0.85));
+  z-index: 1;
+}
+
+.stat-item {
+  padding: 14px;
+  border-radius: 16px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-6px);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(243, 200, 119, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f3c877;
+  font-size: 1.45rem;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stat-item:hover .stat-icon {
+  transform: scale(1.15) rotate(10deg);
+  background-color: #f3c877;
+  color: #163325;
+  box-shadow: 0 0 20px rgba(243, 200, 119, 0.45);
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  letter-spacing: 1px;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* === Recent Highlights / School News === */
+.news-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #163325;
+  border-bottom: 2px solid #f3c877;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.news-heading {
+  font-size: 2.4rem;
+  font-weight: 500;
+  color: #163325;
+}
+
+.all-notices-link {
+  color: #163325;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.all-notices-link:hover {
+  color: #d4a142;
+  transform: translateX(3px);
+}
+
+.news-slider-track {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #163325 #e9ecea;
+}
+
+.news-card {
+  min-width: 280px;
+  max-width: 300px;
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.news-card:hover {
+  transform: translateY(-10px);
+}
+
+.news-img-box {
+  height: 185px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.news-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.news-card:hover .news-img-box img {
+  transform: scale(1.1);
+}
+
+.news-body {
+  background: #ffffff;
+  margin: -30px 14px 0;
+  padding: 20px 16px;
+  border-radius: 12px;
+  position: relative;
+  z-index: 2;
+  border-bottom: 3px solid transparent;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.news-card:hover .news-body {
+  box-shadow: 0 16px 32px rgba(22, 51, 37, 0.14);
+  border-bottom-color: #f3c877;
+}
+
+.read-notice-link {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #163325;
+  text-decoration: none;
+  transition: letter-spacing 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.read-notice-link:hover {
+  color: #d4a142;
+  letter-spacing: 1.6px;
+  transform: translateX(4px);
+}
+
+.news-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid #cfd8d2;
+  background: #ffffff;
+  color: #163325;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.news-nav-btn:hover {
+  background: #163325;
+  color: #f3c877;
+  border-color: #163325;
+  transform: scale(1.12);
+}
+
+/* === School Leadership === */
+.leadership-section {
+  background: linear-gradient(180deg, #e4ece4 0%, #edf2ed 100%);
+}
+
+.leadership-heading {
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: #163325;
+}
+
+.leader-img-wrap {
+  width: 170px;
+  height: 170px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 3px solid #e8efe9;
+  transition: border-color 0.35s ease, transform 0.4s ease;
+}
+
+.leader-card:hover .leader-img-wrap {
+  border-color: #f3c877;
+  transform: scale(1.03);
+}
+
+.leader-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.leader-card:hover .leader-img-wrap img {
+  transform: scale(1.08);
+}
+
+/* === Admissions CTA Banner === */
+.cta-banner {
+  min-height: 410px;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+.cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 30, 22, 0.74);
+  z-index: 1;
+}
+
+.cta-eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 2.5px;
+  font-weight: 600;
+  color: #f3c877;
+}
+
+.cta-gold-line {
+  width: 48px;
+  height: 2px;
+  background-color: #f3c877;
+  transition: width 0.45s ease;
+}
+
+.cta-banner:hover .cta-gold-line {
+  width: 90px;
+}
+
+.cta-heading {
+  font-size: 3rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.btn-cta-outline {
+  display: inline-block;
+  padding: 14px 30px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-cta-outline:hover {
+  background-color: #f3c877;
+  border-color: #f3c877;
+  color: #163325;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(243, 200, 119, 0.35);
+}
+
+/* === Home Responsive === */
+@media (max-width: 991px) {
+  .cta-heading {
+    font-size: 2.1rem;
+  }
+  .stats-section,
+  .cta-banner {
+    background-attachment: scroll;
+  }
+}
+
+@media (max-width: 768px) {
+  .quick-links-container {
+    flex-wrap: wrap;
+  }
+  .quick-link-item {
+    flex: 1 1 50%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .quick-link-item:hover {
+    flex: 1 1 50%;
+  }
+  .discover-card:hover {
+    transform: translateY(-4px);
+  }
+}

@@ -1,0 +1,344 @@
+﻿@model StXavier.Models.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+    var firstSlide = Model.HeroSlides.FirstOrDefault();
+}
+
+<section class="hero-section position-relative overflow-hidden" id="heroSection"
+         style="background-image: url('@(firstSlide?.BgImagePath ?? "/uploads/slides/slide1.jpg")');">
+    <div class="hero-overlay"></div>
+
+    <div class="container position-relative z-2 h-100 d-flex flex-column justify-content-between py-5">
+        <div class="row align-items-center my-auto pt-4">
+            <!-- Left Side Text (Animated) -->
+            <div class="col-lg-6 text-white hero-text-box" data-aos="fade-up">
+                <p class="text-uppercase tracking-wide fw-semibold text-warning mb-2 small">
+                    @Model.Settings?.SchoolName
+                </p>
+                <h1 id="heroTitle" class="display-4 fw-bold mb-3 slide-animate">
+                    @firstSlide?.Title
+                </h1>
+                <p id="heroSubtitle" class="lead mb-4 text-light opacity-90 slide-animate">
+                    @firstSlide?.Subtitle
+                </p>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <a asp-controller="Admission" asp-action="Apply" class="btn btn-gold rounded-pill px-4 py-2 fw-semibold">
+                        Apply for Admission
+                    </a>
+                    <a asp-controller="SchoolLife" asp-action="Index" class="text-white text-decoration-underline fw-medium">
+                        Discover school life
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side 4 Interactive Cards -->
+            <div class="col-lg-6 mt-5 mt-lg-0">
+                <div class="hero-cards-wrapper d-flex gap-3 overflow-auto pb-3">
+                    @for (int i = 0; i < Model.HeroSlides.Count; i++)
+                    {
+                        var slide = Model.HeroSlides[i];
+                        <div class="hero-card @(i == 0 ? "active" : "")"
+                             data-index="@i"
+                             data-title="@slide.Title"
+                             data-subtitle="@slide.Subtitle"
+                             data-bg="@slide.BgImagePath">
+                            <img src="@slide.CardImagePath" alt="@slide.Title" />
+                            <div class="hero-card-overlay">
+                                <span class="badge-num">@((i + 1).ToString("D2"))</span>
+                                <h6 class="text-white fw-bold mb-0">@slide.Title</h6>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Controls (< > + Progress Bar + 01 / 04) -->
+        <div class="d-flex align-items-center gap-3 mt-4 text-white">
+            <button id="prevSlide" class="btn-circle">&lt;</button>
+            <button id="nextSlide" class="btn-circle">&gt;</button>
+            <div class="progress-track flex-grow-1" style="max-width: 220px;">
+                <div id="heroProgress" class="progress-fill"></div>
+            </div>
+            <span id="slideCounter" class="fw-semibold small">01 / @Model.HeroSlides.Count.ToString("D2")</span>
+        </div>
+    </div>
+</section>
+
+<!-- 4 Quick Links Interactive Bar -->
+<section class="quick-links-bar">
+    <div class="quick-links-container">
+        <a asp-controller="Admission" asp-action="Index" class="quick-link-item">
+            <span class="ql-icon"><i class="bi bi-mortarboard-fill"></i></span>
+            <span class="ql-text">ADMISSIONS</span>
+        </a>
+        <a asp-controller="SchoolLife" asp-action="Index" class="quick-link-item">
+            <span class="ql-icon"><i class="bi bi-backpack2-fill"></i></span>
+            <span class="ql-text">SCHOOL LIFE</span>
+        </a>
+        <a asp-controller="Gallery" asp-action="Index" class="quick-link-item">
+            <span class="ql-icon"><i class="bi bi-megaphone-fill"></i></span>
+            <span class="ql-text">SCHOOL UPDATES</span>
+        </a>
+        <a asp-controller="Contact" asp-action="Index" class="quick-link-item">
+            <span class="ql-icon"><i class="bi bi-building-fill"></i></span>
+            <span class="ql-text">SCHOOL OFFICE</span>
+        </a>
+    </div>
+</section>
+
+<!-- Welcome Section -->
+<section class="welcome-section py-5 bg-white">
+    <div class="container py-4 text-center" style="max-width: 780px;" data-aos="fade-up">
+        <h2 class="welcome-heading mb-4">Welcome</h2>
+        <p class="welcome-text mb-4">
+            We're glad you're here. Our school brings together students, families, and teachers who care about helping
+            every child learn and grow. We invite you to explore life on campus and get to know the people who make our
+            school a place to belong.
+        </p>
+        <p class="welcome-signature mb-0">The School Team</p>
+    </div>
+</section>
+
+<!-- School Life: Room to Discover Section -->
+<section class="discover-section py-5">
+    <div class="container py-4">
+        <div class="row align-items-center g-5">
+            <!-- Left Side: Rounded Image with Soft Green Backdrop -->
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="discover-img-wrap">
+                    <img src="/uploads/slides/school-life.jpg"
+                         onerror="this.src='/uploads/slides/slide2.jpg'"
+                         alt="School Life"
+                         class="img-fluid discover-img" />
+                </div>
+            </div>
+
+            <!-- Right Side: Heading + 3 Feature Cards -->
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="discover-eyebrow mb-2">
+                    <span>SCHOOL LIFE</span>
+                    <span class="eyebrow-line"></span>
+                </div>
+                <h2 class="discover-heading mb-3">Room to discover</h2>
+                <p class="discover-subtitle mb-4">
+                    From classroom projects to sports and the arts, students at @(Model.Settings?.SchoolName ?? "St. Xavier School")
+                    have opportunities to explore their interests, work together, and build confidence.
+                </p>
+
+                <div class="d-flex flex-column gap-3">
+                    <!-- Card 1: Learning -->
+                    <div class="discover-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="discover-icon-box">
+                            <i class="bi bi-book-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1 text-dark">Learning</h6>
+                            <p class="mb-0 text-muted small">
+                                Students ask questions, test ideas, and put what they learn into practice through hands-on projects.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Activities -->
+                    <div class="discover-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="discover-icon-box">
+                            <i class="bi bi-palette-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1 text-dark">Activities</h6>
+                            <p class="mb-0 text-muted small">
+                                Arts, sports, and clubs give students space to try something new and develop their interests.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Community -->
+                    <div class="discover-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="discover-icon-box">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1 text-dark">Community</h6>
+                            <p class="mb-0 text-muted small">
+                                Students learn to look out for one another, take responsibility, and contribute to school life.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 1. Animated Stats Counter Section -->
+<section class="stats-section position-relative text-white py-5"
+         style="background-image: url('/uploads/slides/slide1.jpg');">
+    <div class="stats-overlay"></div>
+    <div class="container position-relative z-2 py-4">
+        <div class="row g-4 justify-content-center text-center text-md-start">
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+                <div class="stat-item d-flex align-items-center justify-content-center gap-3">
+                    <div class="stat-icon"><i class="bi bi-person-badge-fill"></i></div>
+                    <div>
+                        <h2 class="stat-number fw-bold mb-0" data-target="21">0</h2>
+                        <span class="stat-label">Teachers</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-item d-flex align-items-center justify-content-center gap-3">
+                    <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+                    <div>
+                        <h2 class="stat-number fw-bold mb-0" data-target="2500">0</h2>
+                        <span class="stat-label">Students</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-item d-flex align-items-center justify-content-center gap-3">
+                    <div class="stat-icon"><i class="bi bi-book-half"></i></div>
+                    <div>
+                        <h2 class="stat-number fw-bold mb-0" data-target="14">0</h2>
+                        <span class="stat-label">Courses</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-item d-flex align-items-center justify-content-center gap-3">
+                    <div class="stat-icon"><i class="bi bi-award-fill"></i></div>
+                    <div>
+                        <h2 class="stat-number fw-bold mb-0" data-target="12">0</h2>
+                        <span class="stat-label">Years of experience</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Recent Highlights / School News Section -->
+<section class="news-section py-5 bg-white">
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-end mb-4" data-aos="fade-up">
+            <div>
+                <span class="news-eyebrow">SCHOOL NEWS</span>
+                <h2 class="news-heading mb-0">Recent Highlights</h2>
+            </div>
+            <a asp-controller="Gallery" asp-action="Index" class="all-notices-link">All notices</a>
+        </div>
+
+        <div class="news-slider-track d-flex gap-4 overflow-auto pb-3" id="newsTrack">
+            <!-- Card 1 -->
+            <div class="news-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="news-img-box">
+                    <img src="/uploads/slides/slide1.jpg" alt="Annual Sports Day" />
+                </div>
+                <div class="news-body text-center">
+                    <small class="text-muted d-block mb-1">December 4, 2026</small>
+                    <h5 class="fw-semibold text-dark mb-2">Annual Sports Day</h5>
+                    <p class="text-muted small mb-3">Students will take part in track events, team games, and house competitions. Participants should bring a...</p>
+                    <a href="#" class="read-notice-link">READ NOTICE &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="news-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="news-img-box">
+                    <img src="/uploads/slides/slide2.jpg" alt="Science and Innovation" />
+                </div>
+                <div class="news-body text-center">
+                    <small class="text-muted d-block mb-1">December 4, 2026</small>
+                    <h5 class="fw-semibold text-dark mb-2">Science and Inno...</h5>
+                    <p class="text-muted small mb-3">Students will present working models, experiments, and design projects. Families are invite...</p>
+                    <a href="#" class="read-notice-link">READ NOTICE &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="news-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="news-img-box">
+                    <img src="/uploads/slides/slide3.jpg" alt="Parent-Teacher Meet" />
+                </div>
+                <div class="news-body text-center">
+                    <small class="text-muted d-block mb-1">December 4, 2026</small>
+                    <h5 class="fw-semibold text-dark mb-2">Parent-Teacher ...</h5>
+                    <p class="text-muted small mb-3">Parents and guardians are invited to discuss their child's progress with class teachers. Please check the...</p>
+                    <a href="#" class="read-notice-link">READ NOTICE &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="news-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="news-img-box">
+                    <img src="/uploads/slides/slide4.jpg" alt="Admissions Open" />
+                </div>
+                <div class="news-body text-center">
+                    <small class="text-muted d-block mb-1">December 4, 2026</small>
+                    <h5 class="fw-semibold text-dark mb-2">Admissions Ope...</h5>
+                    <p class="text-muted small mb-3">Families interested in joining St. Xavier School can contact the school office for application forms, eligibility...</p>
+                    <a asp-controller="Admission" asp-action="Apply" class="read-notice-link">READ NOTICE &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Navigation Arrows -->
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <button type="button" class="news-nav-btn" id="newsPrev"><i class="bi bi-arrow-left"></i></button>
+            <button type="button" class="news-nav-btn" id="newsNext"><i class="bi bi-arrow-right"></i></button>
+        </div>
+    </div>
+</section>
+
+<!-- 3. School Leadership Section -->
+<section class="leadership-section py-5">
+    <div class="container py-4">
+        <h2 class="leadership-heading text-center mb-5" data-aos="fade-up">School Leadership</h2>
+        <div class="row g-4 justify-content-center">
+            <!-- President -->
+            <div class="col-md-6" data-aos="fade-right">
+                <div class="leader-card text-center h-100">
+                    <h4 class="fw-bold text-dark mb-3">President</h4>
+                    <div class="leader-img-wrap mx-auto mb-3">
+                        <img src="/uploads/slides/president.jpg" onerror="this.src='/uploads/slides/slide1.jpg'" alt="President" />
+                    </div>
+                    <h6 class="fw-bold text-dark mb-3">President</h6>
+                    <p class="text-muted small text-start px-md-3 mb-4">
+                        The Principal, staff and students of @(Model.Settings?.SchoolName ?? "St. Xavier's English Medium School") — it is my great joy that I write this short message for the launch of our School website...
+                    </p>
+                    <a asp-controller="Home" asp-action="About" class="btn btn-dark-green text-white rounded-pill px-4 py-2">Read more</a>
+                </div>
+            </div>
+
+            <!-- Vice President -->
+            <div class="col-md-6" data-aos="fade-left">
+                <div class="leader-card text-center h-100">
+                    <h4 class="fw-bold text-dark mb-3">Vice President</h4>
+                    <div class="leader-img-wrap mx-auto mb-3">
+                        <img src="/uploads/slides/vice-president.jpg" onerror="this.src='/uploads/slides/slide2.jpg'" alt="Vice President" />
+                    </div>
+                    <h6 class="fw-bold text-dark mb-3">Vice President</h6>
+                    <p class="text-muted small text-start px-md-3 mb-4">
+                        The Principal, staff and students of @(Model.Settings?.SchoolName ?? "St. Xavier's English Medium School") — it is my great joy that I write this short message for the launch of our School website...
+                    </p>
+                    <a asp-controller="Home" asp-action="About" class="btn btn-dark-green text-white rounded-pill px-4 py-2">Read more</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Find Your Place CTA Banner -->
+<section class="cta-banner position-relative text-white text-center d-flex align-items-center"
+         style="background-image: url('/uploads/slides/slide1.jpg');">
+    <div class="cta-overlay"></div>
+    <div class="container position-relative z-2 py-5" data-aos="zoom-in">
+        <p class="cta-eyebrow mb-2">ADMISSIONS</p>
+        <div class="cta-gold-line mx-auto mb-4"></div>
+        <h2 class="cta-heading mb-4">FIND YOUR PLACE<br />AT OUR SCHOOL</h2>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a asp-controller="Admission" asp-action="Apply" class="btn-cta-outline">ASK FOR ADMISSIONS</a>
+            <a asp-controller="SchoolLife" asp-action="Index" class="btn-cta-outline">DISCOVER SCHOOL LIFE</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,47 @@
+@model StXavier.Models.Entities.SchoolLifeItem
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Add School Life Activity";
+}
+
+<h2 class="fw-bold mb-4">Add School Life Activity</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="card p-4 shadow-sm border-0" style="max-width: 650px;">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label fw-semibold">Title</label>
+        <input asp-for="Title" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Category" class="form-label fw-semibold">Category</label>
+        <select asp-for="Category" class="form-select">
+            <option value="Sports">Sports</option>
+            <option value="Clubs">Clubs</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Academics">Academics</option>
+            <option value="Activities">Activities</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label fw-semibold">Description</label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Upload Image</label>
+        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+    </div>
+
+    <div class="form-check mb-4">
+        <input asp-for="IsActive" class="form-check-input" checked />
+        <label asp-for="IsActive" class="form-check-label">Active (Show on website)</label>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success px-4">Save</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
